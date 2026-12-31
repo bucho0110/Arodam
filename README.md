@@ -1,7 +1,7 @@
 # Arodam
 
 **Change PCs or switch AI tools, and your AI still remembers.**
-Arodam (`v1.0.0`) is a lightweight desktop launcher, local MCP server, and 3D knowledge map (**Arodam Atlas**)
+Arodam (`v1.0.0`) — from Korean *아로새겨 담다* ("to engrave and keep") — is a lightweight desktop launcher, local MCP server, and 3D knowledge map (**Arodam Atlas**)
 that saves what your AI learns as plain Markdown files inside your **cloud folder** (Google Drive · OneDrive · Dropbox)
 or any **plain local folder**. No server to host, no database to maintain, no account to create.
 *(Use a cloud folder to sync across PCs — or skip the cloud altogether on a single PC to share memory across AI tools, search long local manuals, and browse Arodam Atlas 100% locally.)*
