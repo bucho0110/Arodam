@@ -1,0 +1,38 @@
+아로담 (Arodam)
+저작권 © 2026 BUCHO (부초)
+
+본 소프트웨어는 동봉된 LICENSE 파일의 조건에 따라 제공됩니다.
+
+[제3자 구성요소 고지]
+- 코어 패키지는 제3자 런타임 의존성이 없습니다(Python 표준 라이브러리 전용).
+- 선택 `[pdf]` 기능에 사용되는 `pypdf`는 해당 저작권자의 BSD-3-Clause 라이선스로 배포됩니다.
+  기본 PyPI 휠에는 포함되지 않으며, 공식 Windows 오프라인 배포본(`--with-pdf`로 조립된 `wheelhouse/`)에는
+  `pypdf` 휠과 자체 라이선스 파일이 함께 포함됩니다. `pypdf`에는 아로담의 유료 판매 금지 조항이
+  적용되지 않으며, 전적으로 `pypdf`의 BSD-3-Clause 라이선스가 적용됩니다.
+- 선택 `[window]` 기능(Windows 성도 자체 창)에 사용되는 `pywebview`는 해당 저작권자의 BSD-3-Clause 라이선스로
+  배포됩니다. 아로담 휠과 공식 Windows 배포본에는 포함되지 않으며, 사용자가 따로 설치할 때만 쓰입니다.
+
+[상표 및 브랜드 고지]
+- `아로담`, `Arodam`, `아로담 성도`, `Arodam Atlas`, `BUCHO`, `부초` 명칭과 브랜드 아이콘은
+  저작권자의 식별 표지이며, 본 라이선스로 상표 사용 권리를 허락하지 않습니다.
+
+---
+
+Arodam
+Copyright © 2026 BUCHO
+
+This product is provided under the terms of the accompanying LICENSE file.
+
+[Third-Party Components]
+- The core package has no third-party runtime dependencies (Python standard library only).
+- The optional `[pdf]` extra uses `pypdf`, distributed under the BSD-3-Clause license by its authors.
+  It is not included in the standard PyPI wheel; official Windows offline packages built with `--with-pdf`
+  bundle the `pypdf` wheel together with its own license in `wheelhouse/`. Arodam's paid-sale
+  restriction does not apply to `pypdf`, which remains solely under the BSD-3-Clause license.
+- The optional `[window]` extra (native Atlas window on Windows) uses `pywebview`, distributed under the
+  BSD-3-Clause license by its authors. It is not included in the Arodam wheel or the official Windows package
+  and is used only when the user installs it separately.
+
+[Trademarks & Branding]
+- The names "Arodam", "아로담", "Arodam Atlas", "아로담 성도", "BUCHO", and "부초", as well as
+  the Arodam brand icons, are identifying marks of the author and are not granted under this license.

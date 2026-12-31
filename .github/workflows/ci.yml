@@ -1,0 +1,105 @@
+name: CI & Release Audit
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ["3.11", "3.13", "3.15"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install build backend and optional pypdf for full test coverage
+        run: |
+          python -B -m pip install --upgrade pip "setuptools>=77" wheel "pypdf==7.4.2"
+          python -B -c "import pypdf; print('pypdf', pypdf.__version__)"
+
+      - name: Run full unit & E2E test suite
+        env:
+          PYTHONPATH: src
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -B -X utf8 -m unittest discover -s tests -v
+
+  release-audit:
+    name: Build, Audit & Offline Smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository (full history for git-log audit)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Build wheel and sdist (zero runtime deps)
+        run: |
+          python -B -m pip install --upgrade pip setuptools wheel
+          python -B -m pip wheel --no-build-isolation --no-deps -w dist_ci .
+          python -B -X utf8 -c "from setuptools import build_meta; print(build_meta.build_sdist('dist_ci'))"
+
+      - name: Run release_audit.py (whitelist, AGPL, private IP, git-log, denylist hashes)
+        shell: bash
+        env:
+          ARODAM_DENYLIST_HASHES: ${{ secrets.ARODAM_DENYLIST_HASHES }}
+          IS_PRIVATE: ${{ github.event.repository.private }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          ARGS=(--repo . --dist dist_ci --require-sdist)
+          if [ -n "$ARODAM_DENYLIST_HASHES" ]; then
+            printf '%s\n' "$ARODAM_DENYLIST_HASHES" > "$RUNNER_TEMP/denylist_hashes.txt"
+            VALID=$(python -B -c "import pathlib, re, sys; lines = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8').splitlines(); print(sum(1 for l in lines if re.fullmatch(r'[0-9a-fA-F]{64}', l.strip())))" "$RUNNER_TEMP/denylist_hashes.txt")
+            if [ "$VALID" -eq 0 ]; then
+              echo "::error::ARODAM_DENYLIST_HASHES is set but contains 0 valid SHA-256 hashes."
+              exit 1
+            fi
+            ARGS+=(--denylist-hashes "$RUNNER_TEMP/denylist_hashes.txt")
+          else
+            if [ "$IS_PRIVATE" = "false" ] && [ "$EVENT_NAME" = "push" ]; then
+              echo "::error::ARODAM_DENYLIST_HASHES secret is required on public push to main/tags."
+              exit 1
+            fi
+            echo "::warning::ARODAM_DENYLIST_HASHES secret is not set (allowed on private repo or fork PR; required once public)."
+          fi
+          python -B -X utf8 scripts/release_audit.py "${ARGS[@]}"
+
+      - name: Offline wheel install smoke test
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/smoke_venv"
+          if [ -f "$RUNNER_TEMP/smoke_venv/Scripts/python.exe" ]; then
+            VPY="$RUNNER_TEMP/smoke_venv/Scripts/python.exe"
+          else
+            VPY="$RUNNER_TEMP/smoke_venv/bin/python"
+          fi
+          "$VPY" -m pip install --no-index --find-links dist_ci arodam
+          "$VPY" -m arodam --version

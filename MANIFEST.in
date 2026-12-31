@@ -1,0 +1,10 @@
+include LICENSE NOTICE README.md README.ko.md SECURITY.md CONTRIBUTING.md CHANGELOG.md pyproject.toml
+recursive-include src/arodam/starter_kit *
+recursive-include src/arodam/atlas_assets *
+recursive-include src/arodam/assets *
+recursive-include tests *.py
+recursive-include docs *.md
+recursive-include docs/benchmarks *.json
+include installer/install.bat installer/install.ps1 installer/uninstall.bat installer/uninstall.ps1
+include scripts/release_audit.py scripts/build_wheelhouse.py
+global-exclude __pycache__ *.py[cod] *.sqlite*

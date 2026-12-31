@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "app": "arodam",
+  "name": "my-brain",
+  "min_reader_version": "0.0.0",
+  "min_writer_version": "0.0.0",
+  "server_name": "arodam",
+  "tool_prefix": "arodam_",
+  "knowledge_rel": "KNOWLEDGE",
+  "doc_roots": [],
+  "index_globs": [],
+  "skip_dirs": [".git", ".obsidian", ".trash", "node_modules", "__pycache__", ".venv"],
+  "scopes": [
+    {"id": "work", "label": "work", "color": "#38bdf8", "shared": false},
+    {"id": "personal", "label": "personal", "color": "#a78bfa", "shared": false},
+    {"id": "common", "label": "common", "color": "#34d399", "shared": true}
+  ],
+  "lang": "auto"
+}

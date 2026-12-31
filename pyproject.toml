@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arodam"
+dynamic = ["version"]
+description = "Shared long-term memory, document index and 3D atlas for AI coding and chat agents, backed by your own cloud or local folder."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-BUCHO-Free-Public-Arodam-1.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "BUCHO" }]
+keywords = ["mcp", "memory", "knowledge-base", "ai-agents", "fts5"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Utilities",
+]
+# 코어는 외부 의존성 0개(순수 표준 라이브러리)
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=7.0"]
+window = ["pywebview>=6.0; platform_system == 'Windows'"]
+
+[project.urls]
+Homepage = "https://github.com/bucho0110/Arodam"
+Repository = "https://github.com/bucho0110/Arodam"
+Issues = "https://github.com/bucho0110/Arodam/issues"
+Changelog = "https://github.com/bucho0110/Arodam/blob/main/CHANGELOG.md"
+
+[project.scripts]
+arodam = "arodam.cli:main"
+arodam-hook = "arodam.hooks:main"
+arodam-gui = "arodam.gui:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["arodam", "arodam.*"]
+
+[tool.setuptools.package-data]
+arodam = ["starter_kit/**/*", "atlas_assets/*", "assets/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "arodam.__version__" }

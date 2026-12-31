@@ -1,0 +1,75 @@
+name: Bug Report / 버그 제보
+description: Report a defect in Arodam CLI, MCP server, Launcher, or Atlas. / CLI·MCP·런처·성도 결함을 제보합니다.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! **Never paste private notes, local secret values, API keys, or cloud folder IDs.**
+        버그 제보 감사합니다. **개인 노트 원문, API 키·비밀번호, 클라우드 공유 폴더 ID는 절대 붙여 넣지 마세요.**
+
+  - type: input
+    id: version
+    attributes:
+      label: Arodam version / 아로담 버전
+      description: Output of `arodam --version`
+      placeholder: "arodam 1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System / 운영체제
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version / 파이썬 버전
+      placeholder: "Python 3.11.x"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: clients
+    attributes:
+      label: Affected AI client(s) / 관련 AI 클라이언트
+      options:
+        - label: Claude Code
+        - label: Claude Desktop
+        - label: Antigravity
+        - label: Codex
+        - label: Arodam Launcher / Atlas only (no AI client)
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce / 재현 방법
+      description: Minimal steps using synthetic/redacted paths.
+      placeholder: |
+        1. Run `arodam ...`
+        2. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior / 기대 동작 vs 실제 동작
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Redacted `arodam doctor` or error output / 마스킹된 진단·오류 출력
+      description: Remove personal paths and filenames before pasting.
+      render: text

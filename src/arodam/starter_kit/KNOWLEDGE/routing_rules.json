@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "description": "Starter routing rules. Data only: keywords, intent groups and short regex patterns.",
+  "stopwords_exact": [
+    "ok",
+    "okay",
+    "yes",
+    "no",
+    "thanks",
+    "continue",
+    "go on",
+    "진행해",
+    "계속",
+    "좋아",
+    "응",
+    "네",
+    "고마워"
+  ],
+  "intent_groups": {
+    "lookup": [
+      "how",
+      "what",
+      "where",
+      "which",
+      "why",
+      "find",
+      "check",
+      "rule",
+      "guide",
+      "어떻게",
+      "뭐",
+      "어디",
+      "찾아",
+      "확인",
+      "규칙",
+      "기준",
+      "방법"
+    ],
+    "build": [
+      "build",
+      "create",
+      "make",
+      "implement",
+      "script",
+      "automate",
+      "만들어",
+      "구현",
+      "작성",
+      "자동화",
+      "스크립트"
+    ],
+    "recall": [
+      "last time",
+      "previous",
+      "remember",
+      "again",
+      "지난번",
+      "전에",
+      "기억",
+      "다시"
+    ]
+  },
+  "routes": [
+    {
+      "id": "R01_PROCEDURE",
+      "title": "Saved procedures and past cases",
+      "threshold": 1.5,
+      "keywords": [
+        "procedure",
+        "checklist",
+        "workflow",
+        "setup",
+        "install",
+        "절차",
+        "체크리스트",
+        "설치",
+        "설정",
+        "순서"
+      ],
+      "intents": [
+        "lookup",
+        "build",
+        "recall"
+      ],
+      "tools": [
+        "search",
+        "read"
+      ]
+    },
+    {
+      "id": "R02_REFERENCE_DOCS",
+      "title": "Reference documents in doc_roots",
+      "threshold": 1.5,
+      "keywords": [
+        "manual",
+        "spec",
+        "specification",
+        "standard",
+        "reference",
+        "document",
+        "매뉴얼",
+        "명세",
+        "표준",
+        "참고",
+        "문서",
+        "지침"
+      ],
+      "intents": [
+        "lookup"
+      ],
+      "tools": [
+        "manual",
+        "read"
+      ]
+    },
+    {
+      "id": "R03_HANDOFF",
+      "title": "Handoff notes from other devices",
+      "threshold": 1.0,
+      "keywords": [
+        "handoff",
+        "hand off",
+        "continue from",
+        "인계",
+        "이어서",
+        "넘겨받"
+      ],
+      "tools": [
+        "inbox",
+        "read"
+      ]
+    }
+  ],
+  "regression_cases": [
+    {
+      "prompt": "설치 절차 체크리스트 어떻게 해?",
+      "expect": "R01_PROCEDURE"
+    },
+    {
+      "prompt": "how do I find the install checklist",
+      "expect": "R01_PROCEDURE"
+    },
+    {
+      "prompt": "참고 매뉴얼 문서 찾아줘",
+      "expect": "R02_REFERENCE_DOCS"
+    },
+    {
+      "prompt": "다른 PC 인계 카드 이어서 하자",
+      "expect": "R03_HANDOFF"
+    },
+    {
+      "prompt": "오늘 점심 뭐 먹지",
+      "expect_none": true
+    },
+    {
+      "prompt": "thanks",
+      "expect_none": true
+    },
+    {
+      "prompt": "설치 절차 checklist 어떻게 해?",
+      "not": "R03_HANDOFF"
+    }
+  ],
+  "applied_proposals": []
+}

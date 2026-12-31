@@ -1,0 +1,31 @@
+name: Feature Request / 기능 제안
+description: Suggest an enhancement or improvement for Arodam. / 새로운 기능이나 개선 아이디어를 제안합니다.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Arodam keeps its core **zero-dependency (Python standard library only)**, **AGPL-free**, and **cloud-folder-only** (no background server or external LLM API required).
+        아로담 코어는 **외부 의존성 0개(표준 라이브러리 전용)**, **AGPL 금지**, **서버 없는 클라우드 폴더 구조**를 원칙으로 유지합니다.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case / 해결하려는 문제
+      description: Describe what workflow is missing or painful today.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / 제안하는 방식
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or compatibility notes / 대안 또는 하위 호환 고려사항
+      description: Optional notes on manifest compatibility, performance, or optional extras.
